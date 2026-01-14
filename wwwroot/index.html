@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="icon" type="image/x-icon" href="https://cdn.autodesk.io/favicon.ico">
+    <link rel="stylesheet" href="https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/style.css">
+    <link rel="stylesheet" href="https://unpkg.com/inspire-tree-dom@4.0.6/dist/inspire-tree-light.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link rel="stylesheet" href="/tabsstyle.css">
+    <link href="https://unpkg.com/tabulator-tables@5.4.4/dist/css/tabulator.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="/main.css">
+
+    <title>Extension Properties Web Demo</title>
+</head>
+<script>
+    function closeForm() {
+        document.getElementById("popupForm").style.display = "none";
+    }
+</script>
+
+<body>
+    <div id="header">
+        <img class="logo" src="https://cdn.autodesk.io/logo/black/stacked.png" alt="Autodesk Platform Services">
+        <span class="title">Extension Properties Web Demo</span>
+        <button id="login" style="visibility: hidden;">Login</button>
+    </div>
+    <div id="sidebar">
+        <div id="tree" style="height: 70vh;"></div>
+    </div>
+    <!-- new container for preview + config -->
+
+    <div id="preview"></div>
+    <div id="config">
+
+        <div id="attach-detech" style="text-align: center;">
+            <div>
+                <button id="attach-props"><i class="fas fa-paperclip"></i> Attach Properties</button>
+                <button id="detach-props"><i class="fas fa-unlink"></i>Detach Properties</button>
+            </div>
+            <div style="font-size: small;  margin-top: 20px;">
+                <label>
+                    <input type="radio" id="radio-action-instance" name="action" value="By Instance" checked>
+                    By Instance
+                </label>
+                <label>
+                    <input type="radio" id="radio-action-type" name="action" value="By Type">
+                    By Type
+                </label>
+            </div>
+        </div>
+
+        <h3 style="text-align: center;   ">Extension Groups</h3>
+        <div id="config-extGroup-div" >
+             <div id="config-extGroup"></div>
+             <div id="groupsProgress" hidden>
+                  <div style="text-align: center;">
+                    <img src="./Bars.svg">
+                  </div>
+                </div> 
+        </div>
+        <h3 style="text-align: center;"> Properties Definitions</h3>
+        <div id="config-propertyDefTree-div">
+              <div id="config-propertyDefTree"></div>
+             <div id="propertyDefsProgress" hidden>
+                  <div style="text-align: center;">
+                    <img src="./Bars.svg">
+                  </div>
+                </div>
+        </div>
+
+    </div>
+
+   
+    <!-- History Panel (positioned next to the button) -->
+    <div id="history-panel" class="history-panel">
+        <div class="history-nav">
+            <i class="fa fa-chevron-left" id="history-prev"></i>
+            <i class="fa fa-chevron-right" id="history-next"></i>
+        </div>
+        <div class="history-record">
+            <div class="history-field">
+                <strong>Date:</strong>
+                <span id="history-date"></span>
+            </div>
+            <div class="history-field">
+                <strong>Value:</strong>
+                <span id="history-value"></span>
+            </div>
+            <div class="history-field">
+                <strong>Updated By:</strong>
+                <span id="history-updated-by"></span>
+            </div>
+            <div class="history-field">
+                <strong>Version Number:</strong>
+                <span id="history-version"></span>
+            </div>
+
+            <div class="history-field">
+                <strong>Latest Value:</strong>
+                <span id="history-latest"></span>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="https://developer.api.autodesk.com/modelderivative/v2/viewers/7.*/viewer3D.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.21/lodash.min.js"></script>
+    <script src="https://unpkg.com/inspire-tree@4.3.1/dist/inspire-tree.js"></script>
+    <script src="https://unpkg.com/inspire-tree-dom@4.0.6/dist/inspire-tree-dom.min.js"></script>
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"
+        integrity="sha256-/xUj+3OJU5yExlq6GSYGSHk7tPXikynS7ogEvDej/m4=" crossorigin="anonymous"></script>
+    <script src="https://unpkg.com/tabulator-tables@5.4.4/dist/js/tabulator.min.js"></script>
+    <script src="/custom-property.js" type="module"></script> 
+    <script src="/main.js" type="module"></script>
+
+</body>
+
+</html>

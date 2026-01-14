@@ -1,0 +1,27 @@
+{
+  "name": "aps-aecdm-extensibility-web-application-nodejs",
+  "version": "1.0.0",
+  "description": "An Autodesk Platform Services (APS) AEC Data Management Extensibility Web Application Sample using Node.js",
+  "scripts": {
+    "start": "server.js"
+  },
+  "keywords": [
+    "autodesk-platform-services",
+    "aecdm",
+    "extensibility",
+    "nodejs",
+    "express"
+  ],
+  "license": "MIT",
+  "dependencies": {
+    "@aps_sdk/authentication": "0.1.0-beta.1",
+    "@aps_sdk/autodesk-sdkmanager": "0.0.7-beta.1",
+    "@aps_sdk/data-management": "0.1.0-beta.1",
+    "axios": "^1.10.0",
+    "cookie-session": "^1.4.0",
+    "dotenv": "^16.3.1",
+    "express": "^4.18.2",
+    "node-fetch": "^2.7.0",
+    "stream-promise": "^3.2.0"
+  }
+}
