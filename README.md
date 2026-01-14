@@ -103,7 +103,8 @@ An extension group is a kind of properties manager for specific workflow.
 the **Properties Definitions** list. Check the items you want to detach.
 5. Select Instance or Type, click **Detach Properties**, it will remove the properties from the instance or type, as long as it has attached such properties. 
 6. Click __Sync__ icon in property panel, it will present those properties that are still with this element. The detached properties are gone.
-[![https://youtu.be/B6uEw_MHZ1w]](https://youtu.be/B6uEw_MHZ1w "Detach Properties from Elements")
+
+[Demo Video](https://youtu.be/B6uEw_MHZ1w "Detach Properties from Elements")
 
 ### Inspect Extensibility Properties in Different Model Versions
 The extensibility properties apply to all versions of model versions, as long as they are attached/detached from one version. So no matter which model version, the extensibility properties (in one extension group) are consistent, unless this element is deleted/added.
@@ -112,7 +113,8 @@ The extensibility properties apply to all versions of model versions, as long as
 2. Load any version of the model
 3. Inspect the properties of the element by opening the property panel.
 4. Switch different model versions, the extensibility properties (in one extension group) are consistent
-[![https://youtu.be/QJVfx0sCexE]](https://youtu.be/QJVfx0sCexE "Inspect Extensibility Properties in Different Model Versions")
+
+[Demo Video](https://youtu.be/QJVfx0sCexE "Inspect Extensibility Properties in Different Model Versions")
  
 
 ## License
