@@ -1,9 +1,13 @@
-const { SdkManagerBuilder } = require('@aps_sdk/autodesk-sdkmanager');
+const { SdkManagerBuilder,ApsConfiguration,AdskEnvironment } = require('@aps_sdk/autodesk-sdkmanager');
 const { AuthenticationClient, Scopes, ResponseType } = require('@aps_sdk/authentication');
 const { DataManagementClient } = require('@aps_sdk/data-management');
 const { APS_CLIENT_ID, APS_CLIENT_SECRET, APS_CALLBACK_URL } = require('../config.js');
 
-const sdkManager = SdkManagerBuilder.create().build();
+const apsConfig = new ApsConfiguration({
+    environment: AdskEnvironment.Prd
+});
+const sdkManager = SdkManagerBuilder.create().addApsConfiguration(apsConfig).build();
+
 const authenticationClient = new AuthenticationClient(sdkManager);
 const dataManagementClient = new DataManagementClient(sdkManager);
 const service = module.exports = {};

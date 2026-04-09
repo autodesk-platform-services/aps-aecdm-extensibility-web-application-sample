@@ -22,7 +22,7 @@ const typeInitialValues = {
     Time: "00:00:00",
     "Yes/NO": false,
     URI: "",
-    URL: "", 
+    URL: "",
     Null: null,
     Undefined: undefined
 };
@@ -71,13 +71,13 @@ async function getExtensionGroups(hubId, projectId, itemId) {
     })
 }
 
-async function createExtensionGroup(hubId, projectId, itemId) {
+async function createExtensionGroup(hubId, projectId, itemId, groupName) {
 
     return new Promise((resolve, reject) => {
         $.ajax({
             type: 'POST',
             contentType: 'application/json',
-            data: JSON.stringify({ payload: { hubId: hubId, projectId: projectId, itemId: itemId } }),
+            data: JSON.stringify({ payload: { hubId: hubId, projectId: projectId, itemId: itemId, groupName: groupName } }),
             url: `/api/aecdm/createExtensionGroup`,
             success: function (res) {
                 resolve(res)
@@ -142,31 +142,32 @@ export function initPropertyCollectionTree() {
             const hubId = window.hubId;
             return getPropertyDefsCollections(hubId).then(res => {
 
-                return res.map(item => ({
-                    id: item.id,
-                    text: item.name,
-                    children: item.definitions.results.map(
-                        (def) => ({
-                            id: def.id,
-                            text: def.name,
-                            itree: { icon: 'icon-project' },
-                            children: [
-                                {
-                                    id: 'specification',
-                                    text: `${def.specification}`,
-                                    icon: { icon: 'icon-item' }
-                                },
-                                {
-                                    id: 'unit',
-                                    text: `${def.units ? def.units.name : '<no unit>'}`,
-                                    icon: { icon: 'icon-item' }
-                                }
-                            ]
-                        })
-                    ),
-                    itree: { icon: 'icon-hub', state: { selectable: false } }
-                }
-                ));
+                return res
+                    .filter(item => item.definitions && item.definitions.results)
+                    .map(item => ({
+                        id: item.id,
+                        text: item.name,
+                        children: item.definitions.results.map(
+                            (def) => ({
+                                id: def.id,
+                                text: def.name,
+                                itree: { icon: 'icon-project' },
+                                children: [
+                                    {
+                                        id: 'specification',
+                                        text: `${def.specification}`,
+                                        icon: { icon: 'icon-item' }
+                                    },
+                                    {
+                                        id: 'unit',
+                                        text: `${def.units ? def.units.name : '<no unit>'}`,
+                                        icon: { icon: 'icon-item' }
+                                    }
+                                ]
+                            })
+                        ),
+                        itree: { icon: 'icon-hub', state: { selectable: false } }
+                    }));
 
             });
         }
@@ -186,15 +187,17 @@ export async function initExtensionGroupsTable() {
         window.itemId);
 
     var columns = [
-         { field: 'created_by', title: 'Created By', width: 120, hozAlign: "center" },
+        { field: 'name', title: 'Name', width: 120, hozAlign: "center" },
+        { field: 'created_by', title: 'Created By', width: 120, hozAlign: "center" },
         { field: 'created_on', title: 'Created On', width: 200, hozAlign: "center" },
-        { field: 'version', title: 'Version', width: 120, hozAlign: "center" },
+        { field: 'version', title: 'Version', width: 120, hozAlign: "center" }, 
         { field: 'group_id', title: 'Group Id', width: 200, hozAlign: "center" }
     ];
     var rows = [];
     groups.map(g => {
         rows.push({
             //index: rows.length+1,
+            name: g.name,
             group_id: g.id,
             created_by: g.createdBy.firstName + ' ' + g.createdBy.lastName,
             created_on: g.createdOn,
@@ -359,18 +362,26 @@ document.addEventListener("click", async (e) => {
     if (e.target.id === "addRowBtn") {
         let newId = window.extGroupTable.getDataCount() + 1;
 
+        const groupName = prompt("Enter the name for the new Extension Group:");
+
+        if (!groupName || groupName.trim() === '') {
+            alert('Extension Group name cannot be empty!');
+            return;
+        }
+
         const button = e.target;
         const icon = button.querySelector('i');
         icon.classList.remove('fa-plus');
         icon.classList.add('fa-spinner', 'fa-spin');
-        button.disabled = true; // Optional: prevent double clicks
+        button.disabled = true;
 
         try {
-            const newGroup = await createExtensionGroup(window.hubId, window.projectId, window.itemId);
+            const newGroup = await createExtensionGroup(window.hubId, window.projectId, window.itemId, groupName.trim());
 
             if (newGroup)
                 window.extGroupTable.addRow({
                     //index: newId,
+                    name: newGroup.name,
                     group_id: newGroup.id,
                     created_by: newGroup.createdBy.firstName + ' ' + newGroup.createdBy.lastName,
                     created_on: newGroup.createdOn,

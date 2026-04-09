@@ -21,7 +21,8 @@ const { all } = require('axios');
 const service = module.exports = {};
 
 const endpoint = `https://developer.api.autodesk.com/aec/beta/graphql`
-
+//const endpoint = `https://developer-stg.api.autodesk.com/aec/graphql`
+//const endpoint = `https://developer.api.autodesk.com/aec/graphql`
 
 // Store element info and properties in memory for simplicity
 // Database will be the best option for production
@@ -767,7 +768,7 @@ service.getPropertyDefsCollections = async (access_token, hubId) => {
     results{
       id
       name
-      description
+      description 
       definitions{
         results{
           name
@@ -862,8 +863,8 @@ service.createExtensionGroup = async (access_token, payload) => {
   }
   const body = {
     query: `  
-          mutation CreateExtensionElementGroup($elementGroupId: ID!) {
-    createExtensionElementGroup(elementGroupId: $elementGroupId) {
+          mutation CreateExtensionElementGroup($elementGroupId: ID!,$name:String) {
+    createExtensionElementGroup(elementGroupId: $elementGroupId,name:$name) {
         id
         name
         createdOn
@@ -879,7 +880,8 @@ service.createExtensionGroup = async (access_token, payload) => {
 }
                 `   ,
     variables: {
-      elementGroupId: payload.aecDMDesignId
+      elementGroupId: payload.aecDMDesignId,
+      name: payload.groupName
     }
   }
   const response = await post(endpoint, headers, JSON.stringify(body))

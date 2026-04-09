@@ -9,20 +9,29 @@
 [![license](https://img.shields.io/:license-mit-green.svg)](https://opensource.org/licenses/MIT)
  
 
+
 ## Description
 
-This sample demonstrates how to use the AECDM Extensibility API to manage Extension Groups, attach properties to an element instance or type, update property values, view the history of property values, and detach properties from an instance or type. It also demonstrates inspecting extensibility properties that remain consistent across different versions of a model.
+This sample demonstrates a few scenarios with AECDM Extensibility API:
+ -  Create Extension Groups
+ -  Attach properties to element instances or types
+ -  View or update property values
+ -  Check the history of property.  
+ -  Detach properties from an instance or type. 
+ -  Inspect extended properties that remain consistent across different versions of a design model.
 
 This sample is implemented based on Node.js version of [APS Tutorial](https://get-started.aps.autodesk.com/tutorials/hubs-browser/), please refer to the tutorial for details about the framework.
 
+  > [!WARNING]
+    > The **versioned query** capability for Extension Groups is currently under maintenance.As a result, historical data and extension group details are temporarily inaccessible. The demo videos were recorded when this functionality was fully available.
 
 ![thumbnail](thumbnail.png)
 
 ## Prerequisites
 
 - [APS credentials](https://get-started.aps.autodesk.com/#create-app-credentials) with call back url = `http://localhost:8080/api/auth/callback`
-- [Provisioned access to Autodesk Construnction Cloud Account](hhttps://get-started.aps.autodesk.com/#provision-access-in-other-products)
-- [AEC Data Model API Basic](ttps://autodesk-platform-services.github.io/aps-aecdm-tutorial/)
+- [Provisioned access to Autodesk Construnction Cloud Account](https://get-started.aps.autodesk.com/#provision-access-in-other-products)
+- [AEC Data Model API Basic](https://autodesk-platform-services.github.io/aps-aecdm-tutorial/)
 - [AEC Data Model Extensibility API](https://aps.autodesk.com/blog/extending-aec-data-model-graphql-api-now-public-beta)
 - [Node.js](https://nodejs.org) (Long Term Support version is recommended)
 - Command-line terminal such as [PowerShell](https://learn.microsoft.com/en-us/powershell/scripting/overview)
@@ -68,7 +77,19 @@ SERVER_SESSION_SECRET="<secret-phrase>" # phrase used to encrypt/decrypt server 
 5. Click __Attach Properties__ to element instance or type. These properties will be attached to this instance or type.
 6. Open properties panel of viewer, it will present the extensibility (custom) properties. 
 
+<div align="center">
+
 [![https://youtu.be/3vKJdoiiQgI](http://img.youtube.com/vi/3vKJdoiiQgI/0.jpg)](https://youtu.be/3vKJdoiiQgI "Create Extension Group and Attach Properties to Instance or Type")
+
+</div>
+
+ One more demo on creating custom name for extension group. 
+
+<div align="center">
+
+[![https://youtu.be/WwmsAIRt5-I](http://img.youtube.com/vi/WwmsAIRt5-I/0.jpg)](https://youtu.be/WwmsAIRt5-I "Create Extension Group with Custom Name")
+
+</div>
 
 
 ### Update Properties and Check Property History
@@ -80,7 +101,11 @@ SERVER_SESSION_SECRET="<secret-phrase>" # phrase used to encrypt/decrypt server 
 5. Click __History__ of one property, it will pop out the value of maximum version of this property
 6. Click Pre or Next icon, it will show the values of previous version or next version. 
 
+<div align="center">
+
 [![https://youtu.be/ZalvAqCBIiY](http://img.youtube.com/vi/ZalvAqCBIiY/0.jpg)](https://youtu.be/ZalvAqCBIiY "Update Properties and Check Property History")
+
+</div>
 
 ### Create One More Extension Group and Attach Other Properties
 
@@ -93,7 +118,11 @@ An extension group is a kind of properties manager for specific workflow.
 6. Open properties panel of viewer, it will present the extensibility (custom) properties within this extension group
 7. Select other extension group, click __Sync__ icon in property panel, it will present those properties that within the other extension group
 
+<div align="center">
+
 [![https://youtu.be/XowPSLgjJbk](http://img.youtube.com/vi/XowPSLgjJbk/0.jpg)](https://youtu.be/XowPSLgjJbk "Create One More Extension Group and Attach Other Properties")
+
+</div>
 
 ### Detach Properties from Elements
 1. Load one document in APS Viewer
@@ -104,7 +133,12 @@ the **Properties Definitions** list. Check the items you want to detach.
 5. Select Instance or Type, click **Detach Properties**, it will remove the properties from the instance or type, as long as it has attached such properties. 
 6. Click __Sync__ icon in property panel, it will present those properties that are still with this element. The detached properties are gone.
 
-[Demo Video](https://youtu.be/B6uEw_MHZ1w "Detach Properties from Elements")
+<div align="center">
+
+[![https://youtu.be/B6uEw_MHZ1w](http://img.youtube.com/vi/B6uEw_MHZ1w/0.jpg)](https://youtu.be/B6uEw_MHZ1w "Detach Properties from Elements")
+
+</div> 
+ 
 
 ### Inspect Extensibility Properties in Different Model Versions
 The extensibility properties apply to all versions of model versions, as long as they are attached/detached from one version. So no matter which model version, the extensibility properties (in one extension group) are consistent, unless this element is deleted/added.
@@ -114,7 +148,11 @@ The extensibility properties apply to all versions of model versions, as long as
 3. Inspect the properties of the element by opening the property panel.
 4. Switch different model versions, the extensibility properties (in one extension group) are consistent
 
-[Demo Video](https://youtu.be/QJVfx0sCexE "Inspect Extensibility Properties in Different Model Versions")
+<div align="center">
+
+[![https://youtu.be/QJVfx0sCexE](http://img.youtube.com/vi/QJVfx0sCexE/0.jpg)](https://youtu.be/QJVfx0sCexE "Inspect Extensibility Properties in Different Model Versions")
+
+</div> 
  
 
 ## License
@@ -125,3 +163,4 @@ Please see the [LICENSE](LICENSE) file for more details.
 
 ## Written by
 Xiaodong Liang [@coldwood](https://twitter.com/coldwood), [Developer Advocate and Support](http://aps.autodesk.com)
+
